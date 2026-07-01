@@ -1,0 +1,24 @@
+{
+  "name": "mf-shell-repro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Clean-room Module Federation host/remote reproduction with a runtime remote-URL override mechanism.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n host,app-one,app-two -c blue,green,magenta \"npm:dev:host\" \"npm:dev:app-one\" \"npm:dev:app-two\"",
+    "dev:host": "npm run dev --workspace packages/host",
+    "dev:app-one": "npm run dev --workspace packages/app-one",
+    "dev:app-two": "npm run dev --workspace packages/app-two",
+    "build": "npm run build --workspaces --if-present",
+    "build:host": "npm run build --workspace packages/host",
+    "build:app-one": "npm run build --workspace packages/app-one",
+    "build:app-two": "npm run build --workspace packages/app-two",
+    "demo:alt": "node scripts/serve-alt-app-one.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.3",
+    "typescript": "5.9.3"
+  }
+}
